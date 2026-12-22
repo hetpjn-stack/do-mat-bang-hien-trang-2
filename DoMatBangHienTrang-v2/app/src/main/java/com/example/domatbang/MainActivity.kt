@@ -218,7 +218,7 @@ private fun FloorPlanPreview(walls:List<WallDraft>,lines:List<WallLine>,modifier
                 val end=a+(b-a)
                 drawCircle(Color.White,6f,a);drawCircle(Color(0xFF20242A),6f,a,style=Stroke(2f))
                 drawCircle(Color.White,6f,end);drawCircle(Color(0xFF20242A),6f,end,style=Stroke(2f))
-                val mid=(a+b)/2
+                val mid = (a + b) / 2f
                 drawContext.canvas.nativeCanvas.drawText("${line.wall.name}  ${line.wall.lengthMm.roundToInt()}",mid.x,mid.y-12,android.graphics.Paint(3).apply{color=AColor.BLACK;textSize=16f;textAlign=Paint.Align.CENTER;typeface=android.graphics.Typeface.DEFAULT_BOLD})
                 var cursorMm=0.0
                 line.wall.piecesMm.forEachIndexed { pieceIndex, piece ->
@@ -250,7 +250,8 @@ private fun drawBitmap(walls:List<WallDraft>,lines:List<WallLine>,width:Int,heig
     val xs=lines.flatMap{listOf(it.start.x,it.end.x)};val ys=lines.flatMap{listOf(it.start.y,it.end.y)}
     val minX=xs.minOrNull()!!;val maxX=xs.maxOrNull()!!;val minY=ys.minOrNull()!!;val maxY=ys.maxOrNull()!!
     val scale=min((width-240)/(maxX-minX).coerceAtLeast(1.0),(height-240)/(maxY-minY).coerceAtLeast(1.0)).toFloat()
-    fun x(v:Double)=120+(v-minX).toFloat()*scale;fun y(v:Double)=120+(v-minY).toFloat()*scale
+   fun x(v: Double) = 120f + (v - minX).toFloat() * scale
+fun y(v: Double) = 120f + (v - minY).toFloat() * scale
     lines.forEach{line->
         val a=android.graphics.PointF(x(line.start.x),y(line.start.y));val b=android.graphics.PointF(x(line.end.x),y(line.end.y))
         val dx=b.x-a.x;val dy=b.y-a.y;val total=line.wall.lengthMm.coerceAtLeast(1.0)
